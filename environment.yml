@@ -1,4 +1,4 @@
-name: trial_pot
+name: final_project_pot
 channels:
   - conda-forge
 dependencies:
