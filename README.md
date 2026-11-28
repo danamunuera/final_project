@@ -14,4 +14,22 @@ Programming I - Final Project: Airbnb Market Simulation and Data Analysis
 - **Initial Descriptive Findings:** Across both cities, **Entire home/apt** listings have substantially higher median nightly prices (Barcelona: **233.00**, Madrid: **176.84**) than **Private room** listings (Barcelona: **111.52**, Madrid: **76.32**), while median review scores remain tightly clustered around **4.71–4.76** across all categories.
 
 ### Conditioning Analysis & Visualization
-*(To be completed by Member 1 — conditioning by city/room type, `reports/graph3.png`, and final conclusions.)*
+To improve comparability, the analysis is restricted to entire homes and apartments accommodating between two and four guests. Listings are divided into four city-specific price quartiles: Budget, Medium, High and Luxury.
+
+![Figure 3: Price and Review Scores](reports/graph3.png)
+
+Figure 3 illustrates median review scores and their interquartile ranges across price categories in Barcelona and Madrid.
+
+- **Barcelona:** Higher prices are not consistently associated with better ratings. Budget accommodations achieve the highest median rating (4.75), compared to 4.74 for Luxury accommodations.
+- **Madrid:** A positive relationship between price and ratings is observed, with median review scores increasing gradually from 4.69 in the Budget category to 4.79 in the Luxury category.
+- **Rating dispersion:** Higher-priced accommodations generally display narrower interquartile ranges. This pattern is particularly clear in Madrid, where the IQR decreases from 0.36 to 0.26.
+
+### Economic Conclusions
+
+The results suggest that paying more does not necessarily guarantee better customer satisfaction. While Madrid exhibits a positive association between price and ratings, Barcelona does not follow the same pattern.
+
+From a consumer perspective, price alone is an imperfect signal of accommodation quality. Budget accommodations can achieve similarly high or even higher ratings than premium alternatives.
+
+From a host perspective, charging higher prices does not automatically translate into better guest evaluations. Improving service quality and customer experience may be more relevant for achieving higher ratings.
+
+Finally, the analysis is descriptive rather than causal. Other factors, such as location, amenities, exact accommodation capacity and host service, may influence both prices and guest ratings.
