@@ -20,7 +20,8 @@ AREA_RATES = {
     2: (250, 350),
     3: (150, 450),
 }
-MAX_ASSETS_V1 = 5  # Proposed rule change: cap each host at 5 listings
+MAX_ASSETS_V1 = 2  # Proposed rule change: cap each host at 2 listings
+# (A cap of 3 or more never binds: under the original rules no host ever owns more than 3-4 listings.)
 
 # Colorblind-friendly palette for the four city quadrants
 AREA_COLORS = {
@@ -36,7 +37,7 @@ AREA_LABELS = {
     3: "Area 3: Top-Right ($150–$450)",
 }
 
-REPORTS_DIR = Path("reports")
+REPORTS_DIR = Path(__file__).resolve().parent / "reports"
 
 
 def set_seed(seed=SEED):
@@ -250,7 +251,7 @@ def plot_graph2_concentration(history_df, output_path, title_suffix):
 
 
 def main():
-    """Run the 15-year simulation and export graph1.png and graph2_v0.png."""
+    """Run the 15-year simulation and export graph1.png, graph2_v0.png and graph2_v1.png."""
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
 
     city, history = run_simulation(max_assets=None)
@@ -263,7 +264,15 @@ def main():
         title_suffix="Baseline Simulation",
     )
 
-    print("Saved reports/graph1.png and reports/graph2_v0.png.")
+    # Modified rule (v1): same seed, so rates and demand match the baseline run
+    _, history_v1 = run_simulation(max_assets=MAX_ASSETS_V1)
+    plot_graph2_concentration(
+        history_v1,
+        REPORTS_DIR / "graph2_v1.png",
+        title_suffix=f"Cap of {MAX_ASSETS_V1} Listings per Host",
+    )
+
+    print("Saved reports/graph1.png, graph2_v0.png and graph2_v1.png.")
 
 
 if __name__ == "__main__":
