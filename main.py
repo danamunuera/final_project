@@ -23,7 +23,6 @@ AREA_RATES = {
 MAX_ASSETS_V1 = 2  # Proposed rule change: cap each host at 2 listings
 # (A cap of 3 or more never binds: under the original rules no host ever owns more than 3-4 listings.)
 
-# Colorblind-friendly palette for the four city quadrants
 AREA_COLORS = {
     0: "#4E79A7",  # Bottom-left (100-200)
     1: "#F28E2B",  # Bottom-right (50-250)
