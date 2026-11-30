@@ -35,12 +35,20 @@ class Host:
             ask_price = opp_place.price[last_step]
 
             if self.profits >= ask_price:
+                # Original rule (v0): the buyer offers ALL of its profits
+                #     bid_price = self.profits
+                # Modified rule (v1): the buyer offers only the asking price
+                if self.city.pay_asking_price:
+                    bid_price = ask_price
+                else:
+                    bid_price = self.profits
+
                 bids.append({
                     'place_id': pid,
                     'seller_id': opp_place.host_id,
                     'buyer_id': self.host_id,
                     'spread': self.profits - ask_price,
-                    'bid_price': self.profits,
+                    'bid_price': bid_price,
                 })
 
         return bids
